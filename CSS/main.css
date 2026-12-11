@@ -1,0 +1,1033 @@
+/* =========================================================
+   Portfolio – CHOUKATLI Myriam – version communication
+   Ambiance : posée et rassurante, minimaliste, blanc et bleu canard
+   ========================================================= */
+
+:root {
+    --canard: #0E9AA7;
+    --canard-fonce: #0A6F78;
+    --canard-pale: #E8F7F8;
+    --canard-voile: #F4FBFB;
+    --canard-trait: #C9EBEE;
+    --menu: #263238;
+    --menu-lien: #8FDDE3;
+    --texte: #263238;
+    --texte-doux: #5B6B72;
+    --blanc: #FFFFFF;
+
+    --titre: "Playfair Display", Georgia, "Times New Roman", serif;
+    --corps: "Lora", Georgia, "Times New Roman", serif;
+
+    --rayon: 14px;
+    --ombre: 0 10px 30px rgba(38, 50, 56, 0.08);
+    --hauteur-menu: 64px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--hauteur-menu) + 1.5rem);
+}
+
+body {
+    font-family: var(--corps);
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--texte);
+    background: var(--blanc);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: var(--canard);
+}
+
+strong {
+    font-weight: 600;
+    color: var(--canard-fonce);
+}
+
+h1, h2, h3 {
+    font-family: var(--titre);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--texte);
+}
+
+/* ---------- Menu ---------- */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: var(--hauteur-menu);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 0 2rem;
+    background: var(--menu);
+}
+
+.marque {
+    font-family: var(--titre);
+    font-size: 1.2rem;
+    letter-spacing: 0.04em;
+    color: var(--blanc);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.marque span {
+    color: var(--menu-lien);
+}
+
+nav ul {
+    display: flex;
+    gap: 1.6rem;
+    list-style: none;
+}
+
+nav ul a {
+    position: relative;
+    font-size: 0.95rem;
+    color: var(--menu-lien);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.3s;
+}
+
+nav ul a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 1px;
+    background: var(--blanc);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+}
+
+nav ul a:hover,
+nav ul a.actif {
+    color: var(--blanc);
+}
+
+nav ul a.actif::after {
+    transform: scaleX(1);
+}
+
+/* ---------- Accueil ---------- */
+#accueil {
+    min-height: calc(100vh - var(--hauteur-menu));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 1.5rem;
+    text-align: center;
+    background: linear-gradient(180deg, var(--canard-pale) 0%, var(--blanc) 100%);
+}
+
+.accueil-contenu {
+    max-width: 760px;
+}
+
+.portrait {
+    width: 190px;
+    height: 190px;
+    margin: 0 auto 2rem;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid var(--blanc);
+    outline: 1.5px solid var(--canard);
+    outline-offset: 6px;
+    box-shadow: var(--ombre);
+}
+
+h1 {
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+.sous-titre {
+    margin-top: 0.8rem;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--texte-doux);
+}
+
+.trait {
+    width: 56px;
+    height: 2px;
+    margin: 1.8rem auto;
+    background: var(--canard);
+}
+
+.recherche {
+    font-family: var(--titre);
+    font-size: 1.35rem;
+    color: var(--canard-fonce);
+}
+
+.liens {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-top: 2rem;
+}
+
+/* ---------- Boutons ---------- */
+.bouton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.65rem 1.3rem;
+    font-family: var(--corps);
+    font-size: 0.98rem;
+    color: var(--canard-fonce);
+    text-decoration: none;
+    background: var(--blanc);
+    border: 1px solid var(--canard);
+    border-radius: 999px;
+    transition: background 0.3s, color 0.3s, transform 0.3s;
+}
+
+.bouton:hover {
+    background: var(--canard-pale);
+    transform: translateY(-2px);
+}
+
+.bouton.plein {
+    color: var(--blanc);
+    background: var(--canard);
+}
+
+.bouton.plein:hover {
+    background: var(--canard-fonce);
+}
+
+.icone {
+    flex-shrink: 0;
+}
+
+/* ---------- Sections ---------- */
+main section {
+    padding: 6rem 1.5rem;
+}
+
+main section:nth-of-type(even) {
+    background: var(--canard-voile);
+}
+
+main section > * {
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+h2 {
+    margin-bottom: 3.5rem;
+    font-size: clamp(1.9rem, 4vw, 2.5rem);
+    text-align: center;
+}
+
+h2::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 2px;
+    margin: 1rem auto 0;
+    background: var(--canard);
+}
+
+h3 {
+    font-size: 1.35rem;
+}
+
+section ul {
+    padding-left: 1.2rem;
+}
+
+section li {
+    margin: 0.25rem 0;
+}
+
+section li::marker {
+    color: var(--canard);
+}
+
+/* ---------- À propos ---------- */
+.texte-centre {
+    max-width: 720px;
+}
+
+.texte-centre p + p {
+    margin-top: 1.2rem;
+}
+
+.chapeau {
+    font-size: 1.25rem;
+    text-align: center;
+}
+
+.encadre {
+    margin-top: 2.2rem !important;
+    padding: 1.2rem 1.6rem;
+    text-align: center;
+    font-style: italic;
+    color: var(--canard-fonce);
+    background: var(--canard-pale);
+    border-left: 3px solid var(--canard);
+    border-radius: 0 var(--rayon) var(--rayon) 0;
+}
+
+/* ---------- Formations ---------- */
+.formations {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 880px;
+}
+
+.formation {
+    display: flex;
+    align-items: center;
+    gap: 2.2rem;
+    padding: 2rem 2.2rem;
+    background: var(--blanc);
+    border: 1px solid var(--canard-trait);
+    border-radius: var(--rayon);
+}
+
+.formation > img {
+    width: 150px;
+    flex-shrink: 0;
+}
+
+.formation h3 {
+    margin-bottom: 0.4rem;
+}
+
+.formation p {
+    margin-top: 0.3rem;
+}
+
+.formation p:first-of-type {
+    font-style: italic;
+    color: var(--texte-doux);
+}
+
+/* ---------- Cartes cliquables ---------- */
+.carte {
+    position: relative;
+}
+
+.ouvrir {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1.1rem;
+    padding: 0;
+    font-family: var(--corps);
+    font-size: 0.98rem;
+    color: var(--canard-fonce);
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* toute la carte devient cliquable */
+.ouvrir::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--rayon);
+}
+
+.ouvrir .icone {
+    transition: transform 0.3s;
+}
+
+.carte:hover .ouvrir .icone {
+    transform: translateX(4px);
+}
+
+.ouvrir:focus-visible {
+    outline: none;
+}
+
+.ouvrir:focus-visible::after {
+    outline: 2px solid var(--canard);
+    outline-offset: 4px;
+}
+
+.intro {
+    margin: -2rem auto 3rem !important;
+    text-align: center;
+    font-style: italic;
+    color: var(--texte-doux);
+}
+
+/* ---------- Compétences ---------- */
+.competences {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.competence {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 2.2rem 2rem;
+    background: var(--blanc);
+    border: 1px solid var(--canard-trait);
+    border-radius: var(--rayon);
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.competence:hover,
+.loisir:hover {
+    box-shadow: var(--ombre);
+    transform: translateY(-3px);
+}
+
+.competence > p {
+    flex-grow: 1;
+    font-style: italic;
+    color: var(--texte-doux);
+}
+
+.pastille {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 1.2rem;
+    color: var(--canard);
+    background: var(--canard-pale);
+    border-radius: 50%;
+}
+
+.competence h3 {
+    margin-bottom: 0.6rem;
+}
+
+/* ---------- Projets : zigzag image / texte ---------- */
+.projets {
+    display: grid;
+    gap: 5rem;
+}
+
+.projet {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4.5rem;
+    align-items: center;
+}
+
+.projet:nth-child(even) > figure {
+    order: 2;
+}
+
+.projet > figure {
+    position: relative;
+}
+
+.projet > figure::before {
+    content: "";
+    position: absolute;
+    inset: 18px -18px -18px 18px;
+    border: 1.5px solid var(--canard-trait);
+    border-radius: var(--rayon);
+}
+
+.projet:nth-child(even) > figure::before {
+    inset: 18px 18px -18px -18px;
+}
+
+.projet > figure img {
+    position: relative;
+    width: 100%;
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+    background: var(--blanc);
+    transition: transform 0.4s;
+}
+
+.projet:hover > figure img {
+    transform: translateY(-4px);
+}
+
+.surtitre {
+    font-size: 0.85rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--canard);
+}
+
+.projet-texte h3 {
+    margin: 0.3rem 0 0.9rem;
+    font-size: 1.75rem;
+}
+
+/* ---------- Expériences : frise verticale ---------- */
+.frise {
+    position: relative;
+    max-width: 880px;
+    list-style: none;
+}
+
+.frise::before {
+    content: "";
+    position: absolute;
+    top: 0.6rem;
+    bottom: 0.6rem;
+    left: 190px;
+    width: 1.5px;
+    background: var(--canard-trait);
+}
+
+.etape {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+}
+
+.etape + .etape {
+    margin-top: 3rem;
+}
+
+.etape::before {
+    content: "";
+    position: absolute;
+    top: 0.55rem;
+    left: 190px;
+    width: 15px;
+    height: 15px;
+    background: var(--blanc);
+    border: 2px solid var(--canard);
+    border-radius: 50%;
+    transform: translateX(-50%);
+    transition: background 0.3s;
+}
+
+.etape:hover::before {
+    background: var(--canard);
+}
+
+.date {
+    padding-right: 2.2rem;
+    text-align: right;
+    font-style: italic;
+    color: var(--canard-fonce);
+}
+
+.etape-contenu {
+    padding-left: 2.6rem;
+}
+
+.etape-contenu > p:not(.lieu) {
+    margin-top: 0.6rem;
+}
+
+.lieu {
+    margin-top: 0.2rem;
+    font-size: 0.95rem;
+    color: var(--texte-doux);
+}
+
+.etape .ouvrir {
+    margin-top: 0.6rem;
+}
+
+/* ---------- Divers ---------- */
+.divers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.loisir {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--blanc);
+    border: 1px solid var(--canard-trait);
+    border-radius: var(--rayon);
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.loisir > img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center;
+}
+
+.loisir-texte {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 1.4rem 1.5rem 1.6rem;
+}
+
+.loisir-texte p {
+    flex-grow: 1;
+    margin-top: 0.5rem;
+    font-size: 0.98rem;
+}
+
+/* ---------- Fiches détaillées (fenêtres) ---------- */
+.fiche {
+    width: min(760px, calc(100% - 2rem));
+    max-height: 88vh;
+    margin: auto;
+    padding: 0;
+    color: var(--texte);
+    background: var(--blanc);
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 30px 80px rgba(38, 50, 56, 0.3);
+    overflow-y: auto;
+}
+
+.fiche[open] {
+    animation: ouverture 0.35s ease;
+}
+
+.fiche::backdrop {
+    background: rgba(38, 50, 56, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+@keyframes ouverture {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.fermer {
+    position: sticky;
+    top: 0.8rem;
+    float: right;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin: 0.8rem 0.8rem -3.4rem 0;
+    color: var(--texte);
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--canard-trait);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+}
+
+.fermer:hover {
+    color: var(--blanc);
+    background: var(--canard);
+}
+
+.fiche-image img {
+    width: 100%;
+    max-height: 48vh;
+    object-fit: contain;
+    background: var(--canard-voile);
+}
+
+.fiche-contenu {
+    padding: 2.4rem 2.6rem 2.8rem;
+}
+
+.fiche-contenu h3 {
+    margin: 0.2rem 0 0.8rem;
+    font-size: 1.8rem;
+}
+
+.fiche-contenu p,
+.fiche-contenu ul {
+    margin-top: 0.8rem;
+}
+
+.fiche-contenu ul {
+    padding-left: 1.2rem;
+}
+
+.fiche-contenu li {
+    margin: 0.3rem 0;
+}
+
+.fiche-contenu li::marker {
+    color: var(--canard);
+}
+
+.fiche-contenu .lieu {
+    margin-top: 0;
+}
+
+html.fiche-ouverte {
+    overflow: hidden;
+}
+
+/* ---------- Carrousel de photos dans les fiches projets ---------- */
+.carrousel {
+    padding-bottom: 0.4rem;
+    background: var(--canard-voile);
+}
+
+.carrousel-cadre {
+    position: relative;
+}
+
+.carrousel-piste {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.carrousel-piste::-webkit-scrollbar {
+    display: none;
+}
+
+.carrousel-piste img {
+    flex: 0 0 100%;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+    scroll-snap-align: start;
+    background: var(--canard-voile);
+}
+
+.fleche {
+    position: absolute;
+    top: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: var(--texte);
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--canard-trait);
+    border-radius: 50%;
+    box-shadow: 0 4px 14px rgba(38, 50, 56, 0.12);
+    transform: translateY(-50%);
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+}
+
+.fleche:hover {
+    color: var(--blanc);
+    background: var(--canard);
+}
+
+.fleche:focus,
+.fermer:focus,
+.points button:focus {
+    outline: none;
+}
+
+.fleche:focus-visible,
+.fermer:focus-visible,
+.points button:focus-visible {
+    outline: 2px solid var(--canard);
+    outline-offset: 3px;
+}
+
+.precedente {
+    left: 0.9rem;
+}
+
+.suivante {
+    right: 0.9rem;
+}
+
+.legende {
+    padding: 0.7rem 1.5rem 0;
+    text-align: center;
+    font-size: 0.92rem;
+    font-style: italic;
+    color: var(--texte-doux);
+}
+
+.points {
+    display: flex;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.6rem 0 0.5rem;
+}
+
+.points button {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    background: var(--canard-trait);
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: width 0.3s, background 0.3s;
+}
+
+.points button.actif {
+    width: 22px;
+    background: var(--canard);
+}
+
+.carrousel.seul {
+    padding-bottom: 0.8rem;
+}
+
+.carrousel.vertical .carrousel-piste img {
+    aspect-ratio: auto;
+    height: min(62vh, 600px);
+}
+
+/* ---------- À propos : la suite se déplie ---------- */
+.qualites-phrase {
+    text-align: center;
+    font-style: italic;
+    color: var(--texte-doux);
+}
+
+.suite {
+    margin-top: 1.6rem;
+}
+
+.suite summary {
+    width: fit-content;
+    margin: 0 auto;
+    padding: 0.55rem 1.3rem;
+    font-size: 0.98rem;
+    color: var(--canard-fonce);
+    list-style: none;
+    border: 1px solid var(--canard);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.suite summary::-webkit-details-marker {
+    display: none;
+}
+
+.suite summary::after {
+    content: " ↓";
+}
+
+.suite[open] summary::after {
+    content: " ↑";
+}
+
+.suite summary:hover {
+    background: var(--canard-pale);
+}
+
+.suite[open] summary {
+    margin-bottom: 1.4rem;
+}
+
+.suite p + p {
+    margin-top: 1.2rem;
+}
+
+/* ---------- CV ---------- */
+.cv {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4rem;
+    max-width: 880px;
+}
+
+.cv-apercu {
+    flex-shrink: 0;
+    width: 260px;
+    border-radius: 6px;
+    box-shadow: var(--ombre);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.cv-apercu:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(38, 50, 56, 0.14);
+}
+
+.cv-texte p {
+    margin-bottom: 1.6rem;
+    font-size: 1.15rem;
+}
+
+/* ---------- Pied de page ---------- */
+footer {
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--menu-lien);
+    background: var(--menu);
+}
+
+/* ---------- Apparition douce au défilement ---------- */
+.js .revele {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.js .revele.visible {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .js .revele {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* ---------- Écrans moyens ---------- */
+@media screen and (max-width: 1100px) {
+    nav {
+        height: auto;
+        flex-direction: column;
+        gap: 0.4rem;
+        padding: 0.8rem 0 0.6rem;
+    }
+    nav ul {
+        max-width: 100%;
+        gap: 1.3rem;
+        padding: 0.2rem 1.5rem 0.6rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+    nav ul::-webkit-scrollbar {
+        display: none;
+    }
+    html {
+        scroll-padding-top: 7rem;
+    }
+    #accueil {
+        min-height: auto;
+    }
+    .competences {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .projet {
+        gap: 3rem;
+    }
+    .divers {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ---------- Téléphones ---------- */
+@media screen and (max-width: 768px) {
+    body {
+        font-size: 1rem;
+    }
+    main section {
+        padding: 4.5rem 1.2rem;
+    }
+    h2 {
+        margin-bottom: 2.5rem;
+    }
+    .intro {
+        margin-top: -1.2rem !important;
+    }
+    .competences,
+    .divers {
+        grid-template-columns: 1fr;
+    }
+    .projets {
+        gap: 4rem;
+    }
+    .projet {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    .projet:nth-child(even) > figure {
+        order: 0;
+    }
+    .projet > figure::before,
+    .projet:nth-child(even) > figure::before {
+        inset: 12px -10px -12px 10px;
+    }
+    .formation {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.2rem;
+        padding: 1.6rem;
+    }
+    .formation > img {
+        width: 130px;
+    }
+    .frise::before {
+        left: 7px;
+    }
+    .etape {
+        grid-template-columns: 1fr;
+        padding-left: 2rem;
+    }
+    .etape::before {
+        left: 7px;
+    }
+    .date {
+        padding-right: 0;
+        text-align: left;
+    }
+    .etape-contenu {
+        padding-left: 0;
+    }
+    .cv {
+        flex-direction: column;
+        gap: 2.2rem;
+        text-align: center;
+    }
+    .cv-apercu {
+        width: 220px;
+    }
+    .fiche {
+        max-height: 92vh;
+    }
+    .fiche-contenu {
+        padding: 1.8rem 1.5rem 2.2rem;
+    }
+    .fiche-contenu h3 {
+        font-size: 1.5rem;
+    }
+    .fleche {
+        width: 36px;
+        height: 36px;
+    }
+    .precedente {
+        left: 0.5rem;
+    }
+    .suivante {
+        right: 0.5rem;
+    }
+}
