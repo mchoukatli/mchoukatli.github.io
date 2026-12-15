@@ -143,3 +143,13 @@ document.querySelectorAll("[data-carrousel]").forEach(function (carrousel) {
         });
     });
 });
+
+// Bouton pour remonter : il apparaît quand on a quitté l'accueil
+const remonter = document.querySelector(".remonter");
+
+function afficherRemonter() {
+    remonter.classList.toggle("visible", window.scrollY > window.innerHeight * 0.6);
+}
+
+window.addEventListener("scroll", afficherRemonter, { passive: true });
+afficherRemonter();
