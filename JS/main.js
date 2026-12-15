@@ -1,7 +1,3 @@
-// Portfolio – version communication
-// 1. Souligne dans le menu la section affichée à l'écran
-// 2. Fait apparaître doucement les blocs au défilement
-
 document.documentElement.classList.add("js");
 
 const sections = document.querySelectorAll("main section");
