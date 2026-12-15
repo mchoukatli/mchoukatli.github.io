@@ -441,25 +441,12 @@ section li::marker {
     order: 2;
 }
 
-.projet > figure {
-    position: relative;
-}
-
-.projet > figure::before {
-    content: "";
-    position: absolute;
-    inset: 18px -18px -18px 18px;
-    border: 1.5px solid var(--canard-trait);
-    border-radius: var(--rayon);
-}
-
-.projet:nth-child(even) > figure::before {
-    inset: 18px 18px -18px -18px;
-}
-
 .projet > figure img {
-    position: relative;
+    display: block;
     width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 1px solid var(--canard-trait);
     border-radius: var(--rayon);
     box-shadow: var(--ombre);
     background: var(--blanc);
@@ -553,12 +540,14 @@ section li::marker {
 
 /* ---------- Divers ---------- */
 .divers {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 1.5rem;
 }
 
 .loisir {
+    flex: 0 1 calc((100% - 4.5rem) / 4);
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -566,6 +555,10 @@ section li::marker {
     border: 1px solid var(--canard-trait);
     border-radius: var(--rayon);
     transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.divers:has(> .loisir:nth-child(5)) > .loisir {
+    flex-basis: calc((100% - 3rem) / 3);
 }
 
 .loisir > img {
@@ -940,8 +933,9 @@ footer {
     .projet {
         gap: 3rem;
     }
-    .divers {
-        grid-template-columns: repeat(2, 1fr);
+    .divers > .loisir,
+    .divers:has(> .loisir:nth-child(5)) > .loisir {
+        flex-basis: calc((100% - 1.5rem) / 2);
     }
 }
 
@@ -959,9 +953,12 @@ footer {
     .intro {
         margin-top: -1.2rem !important;
     }
-    .competences,
-    .divers {
+    .competences {
         grid-template-columns: 1fr;
+    }
+    .divers > .loisir,
+    .divers:has(> .loisir:nth-child(5)) > .loisir {
+        flex-basis: 100%;
     }
     .projets {
         gap: 4rem;
@@ -972,10 +969,6 @@ footer {
     }
     .projet:nth-child(even) > figure {
         order: 0;
-    }
-    .projet > figure::before,
-    .projet:nth-child(even) > figure::before {
-        inset: 12px -10px -12px 10px;
     }
     .formation {
         flex-direction: column;
