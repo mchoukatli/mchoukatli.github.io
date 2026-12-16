@@ -556,7 +556,8 @@ section li::marker {
     height: 44px;
 }
 
-.logos img[src$="beau-bun.png"] {
+.logos img[src$="beau-bun.png"],
+.logos img[src$="flambee.png"] {
     height: 54px;
 }
 
