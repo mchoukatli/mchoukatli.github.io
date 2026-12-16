@@ -538,6 +538,28 @@ section li::marker {
     margin-top: 0.6rem;
 }
 
+/* Logos des employeurs */
+.logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.8rem;
+}
+
+.etape-contenu > p.logos {
+    margin-top: 0;
+}
+
+.logos img {
+    width: auto;
+    height: 44px;
+}
+
+.logos img[src$="beau-bun.png"] {
+    height: 54px;
+}
+
 /* ---------- Divers ---------- */
 .divers {
     display: flex;
@@ -890,6 +912,11 @@ footer {
 .js .revele.visible {
     opacity: 1;
     transform: none;
+}
+
+/* Lien vers un document dans une fiche */
+.fiche-lien {
+    margin-top: 1.6rem;
 }
 
 /* ---------- Bouton pour remonter ---------- */
