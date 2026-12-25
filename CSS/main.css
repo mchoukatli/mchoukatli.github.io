@@ -366,6 +366,41 @@ section li::marker {
     outline: none;
 }
 
+/* Tout ce qui s'ouvre change de couleur au survol, comme le menu */
+.carte h3,
+.ouvrir {
+    transition: color 0.3s;
+}
+
+.ouvrir span {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.3s;
+}
+
+.carte:hover h3,
+.carte:focus-within h3 {
+    color: var(--canard-fonce);
+}
+
+.carte:hover .ouvrir,
+.carte:focus-within .ouvrir {
+    color: var(--canard);
+}
+
+.carte:hover .ouvrir span,
+.carte:focus-within .ouvrir span {
+    text-decoration-color: currentColor;
+}
+
+.competence:hover,
+.competence:focus-within,
+.loisir:hover,
+.loisir:focus-within {
+    border-color: var(--canard);
+}
+
 .ouvrir:focus-visible::after {
     outline: 2px solid var(--canard);
     outline-offset: 4px;
@@ -393,7 +428,7 @@ section li::marker {
     background: var(--blanc);
     border: 1px solid var(--canard-trait);
     border-radius: var(--rayon);
-    transition: box-shadow 0.3s, transform 0.3s;
+    transition: box-shadow 0.3s, transform 0.3s, border-color 0.3s;
 }
 
 .competence:hover,
@@ -577,7 +612,7 @@ section li::marker {
     background: var(--blanc);
     border: 1px solid var(--canard-trait);
     border-radius: var(--rayon);
-    transition: box-shadow 0.3s, transform 0.3s;
+    transition: box-shadow 0.3s, transform 0.3s, border-color 0.3s;
 }
 
 .divers:has(> .loisir:nth-child(5)) > .loisir {
