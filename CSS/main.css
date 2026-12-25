@@ -676,14 +676,13 @@ section li::marker {
 .fermer {
     position: sticky;
     top: 0.8rem;
-    float: right;
     z-index: 1;
     display: flex;
     align-items: center;
     justify-content: center;
     width: 42px;
     height: 42px;
-    margin: 0.8rem 0.8rem -3.4rem 0;
+    margin: 0.8rem 0.8rem -3.4rem auto;
     color: var(--texte);
     background: rgba(255, 255, 255, 0.92);
     border: 1px solid var(--canard-trait);
